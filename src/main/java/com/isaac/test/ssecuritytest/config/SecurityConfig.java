@@ -24,7 +24,10 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                     .anyRequest().authenticated() // 所有請求都要登入
             )
-            .formLogin(Customizer.withDefaults()); // 使用預設登入頁面
+            // 1.開啟表單登入 (給瀏覽器用)
+            .formLogin(Customizer.withDefaults()) // 使用預設登入頁面
+            // 2.開啟基礎認證
+            .httpBasic(Customizer.withDefaults());
 
         return http.build();
     }
