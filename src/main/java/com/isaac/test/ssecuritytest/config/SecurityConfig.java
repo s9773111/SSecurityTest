@@ -1,25 +1,53 @@
 package com.isaac.test.ssecuritytest.config;
 
+import com.isaac.test.ssecuritytest.security.AuthenticationProviderService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.scrypt.SCryptPasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 import java.security.Security;
 
 /**
- * 115/4/8 自定義
+ * 115/4/8 自定義,
+ * 115/5/4 新增測試自定義認證流程
  */
 @Configuration
 public class SecurityConfig {
+
+    // 注入自訂的驗證邏輯
+    @Autowired
+    private AuthenticationProviderService authenticationProvider;
+
     // 配置 1: 定義誰能進網頁
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+        // 新增自訂義認證
+        http
+            .authorizeHttpRequests(auth -> auth
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form
+                .defaultSuccessUrl("/index", true)
+                .permitAll()
+            )
+            .authenticationProvider(authenticationProvider);
+
+        return http.build();
+
+
+        // 原本測試方法 4/8
+        /*
         http
             .authorizeHttpRequests(auth -> auth
                     .anyRequest().authenticated() // 所有請求都要登入
@@ -30,6 +58,8 @@ public class SecurityConfig {
             .httpBasic(Customizer.withDefaults());
 
         return http.build();
+         */
+
     }
 
     // 配置 2: 自定義帳號
@@ -41,5 +71,16 @@ public class SecurityConfig {
                 .roles("USER")
                 .build();
         return new InMemoryUserDetailsManager(user);
+    }
+
+    // 密碼加密器的 Bean 依然可以保留
+    @Bean
+    public BCryptPasswordEncoder bCryptPasswordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public SCryptPasswordEncoder sCryptPasswordEncoder() {
+        return SCryptPasswordEncoder.defaultsForSpringSecurity_v5_8();
     }
 }

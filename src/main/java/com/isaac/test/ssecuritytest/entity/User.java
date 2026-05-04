@@ -15,8 +15,7 @@ public class User {
     @Column(nullable = false, length = 45) // 對應 VARCHAR(45) NOT NULL
     private String username;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "password_encoder_type", nullable = false, length = 45)
+    @Column(nullable = false)
     private String password;
 
     // 本範例使用 BCryptPasswordEncoder和
@@ -67,5 +66,13 @@ public class User {
 
     public void setAuthorities(List<Authority> authorities) {
         this.authorities = authorities;
+    }
+
+    public PasswordEncoderType getPasswordEncoderType() {
+        return passwordEncoderType;
+    }
+
+    public void setPasswordEncoderType(PasswordEncoderType passwordEncoderType) {
+        this.passwordEncoderType = passwordEncoderType;
     }
 }
