@@ -21,11 +21,10 @@ public class AuthenticationProviderService implements AuthenticationProvider {
     @Autowired
     private CustomUserDetailsService userDetailsService;
 
-    @Autowired
-    private BCryptPasswordEncoder bCryptPasswordEncoder;
-
-    @Autowired
-    private SCryptPasswordEncoder sCryptPasswordEncoder;
+//    @Autowired
+//    private BCryptPasswordEncoder bCryptPasswordEncoder;
+//    @Autowired
+//    private SCryptPasswordEncoder sCryptPasswordEncoder;
 
     @Override
     public @Nullable Authentication authenticate(Authentication authentication) throws AuthenticationException {
@@ -35,15 +34,13 @@ public class AuthenticationProviderService implements AuthenticationProvider {
         // 基於用戶名從DB中獲取 CustomUserDetails
         CustomUserDetails user = userDetailsService.loadUserByUsername(username);
 
-        // 基於配置密碼加密演算法分別驗證用戶密碼
-        switch (user.getUser().getPasswordEncoderType()) {
-            case BCRYPT:
-                return checkPassword(user, password, bCryptPasswordEncoder);
-            case SCRYPT:
-                return checkPassword(user, password, sCryptPasswordEncoder);
+        // 確保user不為null
+        if (user.getUser() == null || user.getUser().getPasswordEncoderType() == null){
+            throw new BadCredentialsException("使用者資料異常");
         }
+        PasswordEncoderType encoderType = user.getUser().getPasswordEncoderType();
 
-        throw new BadCredentialsException("Bad credentials");
+        return checkPassword(user, password, encoderType);
     }
 
     @Override

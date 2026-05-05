@@ -63,24 +63,27 @@ public class SecurityConfig {
     }
 
     // 配置 2: 自定義帳號
-    @Bean
-    public UserDetailsService userDetailsService() {
-        // 使用 {noop} 表示密碼不加密
-        UserDetails user = User.withUsername("isaac")
-                .password("{noop}1234")
-                .roles("USER")
-                .build();
-        return new InMemoryUserDetailsManager(user);
-    }
+    // 備註：若要從DB比對帳號，此要註解掉
+
+//    @Bean
+//    public UserDetailsService userDetailsService() {
+//        // 使用 {noop} 表示密碼不加密
+//        UserDetails user = User.withUsername("isaac")
+//                .password("{noop}1234")
+//                .roles("USER")
+//                .build();
+//        return new InMemoryUserDetailsManager(user);
+//    }
 
     // 密碼加密器的 Bean 依然可以保留
-    @Bean
-    public BCryptPasswordEncoder bCryptPasswordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public SCryptPasswordEncoder sCryptPasswordEncoder() {
-        return SCryptPasswordEncoder.defaultsForSpringSecurity_v5_8();
-    }
+    // 初始化密碼編碼器
+//    @Bean
+//    public BCryptPasswordEncoder bCryptPasswordEncoder() {
+//        return new BCryptPasswordEncoder();
+//    }
+//
+//    @Bean
+//    public SCryptPasswordEncoder sCryptPasswordEncoder() {
+//        return SCryptPasswordEncoder.defaultsForSpringSecurity_v5_8();
+//    }
 }

@@ -20,7 +20,6 @@ public class DemoController {
     }
 
     @GetMapping("/info")
-    @ResponseBody
     public String productInfo(@AuthenticationPrincipal UserDetails userDetails) {
         String currentUserName = (userDetails != null) ? userDetails.getUsername() : "Anonymous";
         return "some product info, currentUser is:"  + currentUserName;
