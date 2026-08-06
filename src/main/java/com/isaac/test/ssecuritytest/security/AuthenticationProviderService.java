@@ -14,11 +14,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.scrypt.SCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-// 實現自定義認證流程
-@Service
+// 實現自定義認證流程 ch5
+//@Service
 public class AuthenticationProviderService implements AuthenticationProvider {
 
-    @Autowired
+    //@Autowired
     private CustomUserDetailsService userDetailsService;
 
 //    @Autowired

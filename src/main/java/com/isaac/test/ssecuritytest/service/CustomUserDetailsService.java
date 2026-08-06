@@ -10,10 +10,10 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 // 在db中維護自定義用戶訊息
-@Service
+//@Service
 public class CustomUserDetailsService implements UserDetailsService {
 
-    @Autowired
+    //@Autowired
     private UserRepository userRepository;
 
     @Override
